@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghulam Mustafa - Portfolio</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<style>
+    /* style.css */
+    :root {
+        --primary-color: #0d6efd;
+        --secondary-color: #6c757d;
+        --dark-color: #212529;
+        --light-color: #f8f9fa;
+        --transition: all 0.3s ease;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+        overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: 'Roboto', sans-serif;
+        font-weight: 700;
+    }
+
+    /* Navigation */
+    .navbar {
+        background-color: rgba(33, 37, 41, 0.95);
+        backdrop-filter: blur(10px);
+        transition: var(--transition);
+    }
+
+    .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--primary-color) !important;
+    }
+
+    .nav-link {
+        font-weight: 500;
+        margin: 0 10px;
+        transition: var(--transition);
+        position: relative;
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: var(--primary-color);
+        transition: var(--transition);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        width: 80%;
+        left: 10%;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(135deg, #212529 0%, #343a40 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        color: white;
+    }
+
+    .hero-image img {
+        max-width: 350px;
+        border: 5px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-weight: 500;
+        border-radius: 50px;
+        transition: var(--transition);
+    }
+
+    .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    .btn-primary:hover {
+        background-color: #0b5ed7;
+        border-color: #0a58ca;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+    }
+
+    .btn-outline-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+    }
+
+    /* Section Styles */
+    section {
+        padding: 80px 0;
+    }
+
+    .divider {
+        height: 4px;
+        width: 80px;
+        border-radius: 2px;
+    }
+
+    /* Cards */
+    .card {
+        transition: var(--transition);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .skill-card i {
+        transition: var(--transition);
+    }
+
+    .skill-card:hover i {
+        transform: scale(1.2);
+    }
+
+    /* Project Cards */
+    .project-img-container {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .project-img {
+        height: 200px;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+
+    .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(13, 110, 253, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .project-card:hover .project-overlay {
+        opacity: 1;
+    }
+
+    .project-card:hover .project-img {
+        transform: scale(1.1);
+    }
+
+    .project-links {
+        display: flex;
+        gap: 10px;
+    }
+
+    /* Certificate Cards */
+    .certificate-card img {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    /* Contact Section */
+    .contact-icon {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(13, 110, 253, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .social-links .btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #ced4da;
+        padding: 12px 15px;
+        transition: var(--transition);
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+
+    /* Footer */
+    footer {
+        background-color: var(--dark-color) !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-section {
+            text-align: center;
+        }
+
+        .hero-image {
+            margin-top: 30px;
+        }
+
+        .hero-image img {
+            max-width: 250px;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .hero-section {
+            padding: 100px 0 80px;
+        }
+
+        .display-4 {
+            font-size: 2rem;
+        }
+
+        .btn-lg {
+            padding: 10px 20px;
+            font-size: 1rem;
+        }
+
+        section {
+            padding: 40px 0;
+        }
+    }
+</style>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#home">GM</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#certificates">Certificates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h1 class="display-4 fw-bold mb-4">Hello, I'm Ghulam Mustafa</h1>
+                    <h2 class="h3 mb-4 text-primary">Passionate Web Developer & Teaching Assistant</h2>
+                    <p class="lead mb-5">I create beautiful, functional websites and help others learn the art of web
+                        development.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#projects" class="btn btn-primary btn-lg">View My Work</a>
+                        <a href="#contact" class="btn btn-outline-primary btn-lg">Contact Me</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-image text-center">
+                        <img src="assets/profile-image.jpg" alt="Ghulam Mustafa" class="img-fluid rounded-circle">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-4 fw-bold">About Me</h2>
+                    <div class="divider bg-primary mx-auto my-4"></div>
+                </div>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img src="assets/about-image.jpg" alt="About Ghulam Mustafa" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <p class="lead">Passionate young IT learner skilled in HTML, CSS, and Bootstrap. I'm currently
+                        serving as an Assistant Teaching Intern at an IT Center, where I help instructors teach web
+                        development and guide students in solving coding problems. I'm known for my quick learning
+                        abilities, teamwork, and dedication to growing in the technology field. My goal is to continue
+                        expanding my knowledge and skills while helping others learn the art of web development. I
+                        believe in the power of technology to transform lives and am eager to contribute to this
+                        transformation.</p>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="row mt-5">
+                <div class="col-lg-12 text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold">My Skills</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card skill-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fab fa-html5 fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">HTML</h5>
+                            <p class="card-text">Building semantic and accessible web structures</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card skill-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fab fa-css3-alt fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">CSS</h5>
+                            <p class="card-text">Creating beautiful and responsive designs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card skill-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fab fa-bootstrap fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Bootstrap</h5>
+                            <p class="card-text">Building responsive layouts quickly</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="card skill-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fab fa-js-square fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">JavaScript</h5>
+                            <p class="card-text">Adding interactivity to web pages</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="card skill-card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fab fa-wordpress fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">WordPress Development</h5>
+                            <p class="card-text">Building and customizing WordPress themes and sites</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="row mt-5">
+                <div class="col-lg-12 text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold">Experience</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12" data-aos="fade-up">
+                    <div class="card experience-card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title">Assistant Teaching Intern</h5>
+                                <span class="badge bg-primary">Aug 2025 - Present</span>
+                            </div>
+                            <h6 class="card-subtitle mb-3 text-muted">Kutchi Kumhar IT Center</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Assist in teaching
+                                    HTML, CSS, and Bootstrap to beginner-level students</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Help students
+                                    understand coding concepts and solve problems</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Provide support
+                                    during practical coding sessions</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Help create a
+                                    positive and engaging learning environment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-4 fw-bold">My Projects</h2>
+                    <div class="divider bg-primary mx-auto my-4"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card project-card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="project-img-container">
+                            <img src="assets/hacker-login-form.jpg" class="card-img-top project-img"
+                                alt="Hacker Login Form">
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="#" class="btn btn-outline-light btn-sm"><i class="fas fa-eye"></i>
+                                        Preview</a>
+                                    <a href="#" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i>
+                                        Code</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Hacker Login Form – Neon Cyber UI</h5>
+                            <p class="card-text">A Neon Green Hacker Style Login Page With Dark Cyber UI Built Using
+                                HTML & CSS</p>
+                            <div class="project-tags">
+                                <span class="badge bg-primary me-1">HTML</span>
+                                <span class="badge bg-primary">CSS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card project-card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="project-img-container">
+                            <img src="assets/enslaved-3-0.jpg" class="card-img-top project-img" alt="Enslaved 3.0">
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="#" class="btn btn-outline-light btn-sm"><i class="fas fa-eye"></i>
+                                        Preview</a>
+                                    <a href="#" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i>
+                                        Code</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Enslaved 3.0 — Event Website Clone</h5>
+                            <p class="card-text">A fully responsive clone of the Enslaved 3.0 event website featuring
+                                modern layout, smooth scroll, event details.</p>
+                            <div class="project-tags">
+                                <span class="badge bg-primary me-1">HTML</span>
+                                <span class="badge bg-primary me-1">CSS</span>
+                                <span class="badge bg-primary">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card project-card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="project-img-container">
+                            <img src="assets/khidmat-e-khalq.jpg" class="card-img-top project-img"
+                                alt="Khidmat-E-Khalq IT Training">
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="#" class="btn btn-outline-light btn-sm"><i class="fas fa-eye"></i>
+                                        Preview</a>
+                                    <a href="#" class="btn btn-outline-light btn-sm"><i class="fab fa-github"></i>
+                                        Code</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Khidmat-E-Khalq IT Training</h5>
+                            <p class="card-text">A responsive online admission form built for Khidmat-E-Khalq IT
+                                Training Program using HTML, CSS — designed for smooth user experience and future
+                                integration with Google Sheets for real-time data saving.</p>
+                            <div class="project-tags">
+                                <span class="badge bg-primary me-1">HTML</span>
+                                <span class="badge bg-primary me-1">CSS</span>
+                                <span class="badge bg-primary">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="https://github.com/G-Mustafa9500" target="_blank" class="btn btn-outline-primary btn-lg">
+                    <i class="fab fa-github me-2"></i>View More Projects on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-4 fw-bold">Certificates & Resume</h2>
+                    <div class="divider bg-primary mx-auto my-4"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card certificate-card h-100 border-0 shadow-sm">
+                        <img src="assets/certificates/certificate1.jpg" class="card-img-top"
+                            alt="Web Development Certificate">
+                        <div class="card-body">
+                            <h5 class="card-title">Web Development Fundamentals</h5>
+                            <p class="card-text"><i class="fas fa-university me-2"></i>Kutchi Kumhar IT Center</p>
+                            <p class="card-text"><i class="fas fa-calendar me-2"></i>Issued: July 2023</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card certificate-card h-100 border-0 shadow-sm">
+                        <img src="assets/certificates/certificate2.jpg" class="card-img-top"
+                            alt="Bootstrap Certificate">
+                        <div class="card-body">
+                            <h5 class="card-title">Advanced Bootstrap Techniques</h5>
+                            <p class="card-text"><i class="fas fa-university me-2"></i>Online Learning Platform</p>
+                            <p class="card-text"><i class="fas fa-calendar me-2"></i>Issued: September 2023</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card certificate-card h-100 border-0 shadow-sm">
+                        <img src="assets/certificates/certificate3.jpg" class="card-img-top"
+                            alt="JavaScript Certificate">
+                        <div class="card-body">
+                            <h5 class="card-title">JavaScript Essentials</h5>
+                            <p class="card-text"><i class="fas fa-university me-2"></i>Code Academy</p>
+                            <p class="card-text"><i class="fas fa-calendar me-2"></i>Issued: November 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="assets/FINAL RESUME (1).pdf" target="_blank" class="btn btn-primary btn-lg">
+                    <i class="fas fa-download me-2"></i>Download Resume (PDF)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-4 fw-bold">Contact Me</h2>
+                    <div class="divider bg-primary mx-auto my-4"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-right">
+                    <div class="contact-info h-100">
+                        <h3 class="h4 mb-4">Get In Touch</h3>
+                        <p class="mb-4">Feel free to reach out to me for any inquiries, collaborations, or just to say
+                            hello. I'll get back to you as soon as possible!</p>
+
+                        <div class="contact-item mb-4">
+                            <div class="d-flex align-items-center">
+                                <div class="contact-icon me-3">
+                                    <i class="fas fa-envelope text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5 class="h6 mb-0">Email</h5>
+                                    <p class="mb-0">g.mustafa9500@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item mb-4">
+                            <div class="d-flex align-items-center">
+                                <div class="contact-icon me-3">
+                                    <i class="fas fa-phone text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5 class="h6 mb-0">Phone</h5>
+                                    <p class="mb-0">+92 342 2500095</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item mb-4">
+                            <div class="d-flex align-items-center">
+                                <div class="contact-icon me-3">
+                                    <i class="fas fa-map-marker-alt text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5 class="h6 mb-0">Location</h5>
+                                    <p class="mb-0">Pakistan</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="social-links mt-4">
+                            <a href="#" class="btn btn-outline-primary btn-sm me-2"><i class="fab fa-github"></i></a>
+                            <a href="#" class="btn btn-outline-primary btn-sm me-2"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="btn btn-outline-primary btn-sm me-2"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="btn btn-outline-primary btn-sm"><i class="fab fa-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8" data-aos="fade-left">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                            </div>
+                        </form>
+                        <div id="formMessage" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <p class="mb-0">© 2023 Ghulam Mustafa. All Rights Reserved.</p>
+                    <p class="mb-0">Designed with <i class="fas fa-heart text-danger"></i> by Ghulam Mustafa</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // js/main.js
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize AOS
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function () {
+                const navbar = document.getElementById('mainNav');
+                if (window.scrollY > 50) {
+                    navbar.style.backgroundColor = 'rgba(33, 37, 41, 0.98)';
+                } else {
+                    navbar.style.backgroundColor = 'rgba(33, 37, 41, 0.95)';
+                }
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const navHeight = document.getElementById('mainNav').offsetHeight;
+                        const targetPosition = targetElement.offsetTop - navHeight;
+
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+
+                        // Close mobile menu if open
+                        const navbarCollapse = document.getElementById('navbarNav');
+                        if (navbarCollapse.classList.contains('show')) {
+                            navbarCollapse.classList.remove('show');
+                        }
+                    }
+                });
+            });
+
+            // Active navigation link
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    const navHeight = document.getElementById('mainNav').offsetHeight;
+
+                    if (window.scrollY >= (sectionTop - navHeight - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            const formMessage = document.getElementById('formMessage');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Get form values
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const subject = document.getElementById('subject').value;
+                    const message = document.getElementById('message').value;
+
+                    // Simple validation
+                    if (!name || !email || !subject || !message) {
+                        formMessage.innerHTML = '<div class="alert alert-danger">Please fill in all fields.</div>';
+                        return;
+                    }
+
+                    // Email validation
+                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailPattern.test(email)) {
+                        formMessage.innerHTML = '<div class="alert alert-danger">Please enter a valid email address.</div>';
+                        return;
+                    }
+
+                    // Show success message (in a real application, you would submit the form to a server)
+                    formMessage.innerHTML = '<div class="alert alert-success">Thank you for your message! I will get back to you soon.</div>';
+
+                    // Reset form
+                    contactForm.reset();
+
+                    // Clear message after 5 seconds
+                    setTimeout(() => {
+                        formMessage.innerHTML = '';
+                    }, 5000);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
